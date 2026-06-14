@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inemesit Ekwere — Frontend Developer & AI Prompt Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --surface:#161b22;
+    --surface-2:#1c2330;
+    --border:#30363d;
+    --text:#c9d1d9;
+    --text-dim:#8b949e;
+    --accent:#7ee787;
+    --accent-2:#bc8cff;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--surface-2);border-radius:5px;border:1px solid var(--border);}
+  ::-webkit-scrollbar-thumb:hover{background:var(--border);}
+
+  ::selection{background:var(--accent-2);color:#0d1117;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .container{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 24px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:1rem;
+    color:var(--accent);
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--text-dim);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--text-dim);
+  }
+  .nav-links a:hover{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 70px;
+    border-bottom:1px solid var(--border);
+  }
+  .terminal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.red{background:#ff5f56;}
+  .dot.yellow{background:#ffbd2e;}
+  .dot.green{background:#27c93f;}
+  .terminal-title{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--text-dim);
+  }
+  .terminal-body{
+    padding:28px 28px 32px;
+    font-family:var(--mono);
+  }
+  .terminal-body .line{
+    margin-bottom:6px;
+    font-size:0.95rem;
+    color:var(--text-dim);
+  }
+  .terminal-body .prompt{color:var(--accent-2);}
+  .terminal-body .name{
+    font-size:2.6rem;
+    font-weight:800;
+    color:var(--text);
+    margin:14px 0 6px;
+    letter-spacing:-1px;
+  }
+  .terminal-body .role{
+    font-size:1.05rem;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .terminal-body .role::after{
+    content:'';
+    display:inline-block;
+    width:9px;
+    height:1.1em;
+    background:var(--accent);
+    margin-left:6px;
+    vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  #role-text{border-right:none;}
+  @keyframes glowpulse{
+    0%,100%{box-shadow:0 20px 60px -20px rgba(0,0,0,0.6), 0 0 0 0 rgba(126,231,135,0);}
+    50%{box-shadow:0 20px 60px -20px rgba(0,0,0,0.6), 0 0 40px -10px rgba(126,231,135,0.15);}
+  }
+  .terminal{animation:glowpulse 6s ease-in-out infinite;}
+  .terminal-body .bio{
+    color:var(--text-dim);
+    font-family:var(--sans);
+    font-size:0.98rem;
+    max-width:560px;
+    margin-bottom:22px;
+  }
+  .hero-links{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:10px 18px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .btn.primary{
+    background:var(--accent);
+    color:#0d1117;
+    border-color:var(--accent);
+    font-weight:600;
+  }
+  .btn.primary:hover{opacity:0.85;}
+  .btn:not(.primary):hover{
+    border-color:var(--accent-2);
+    color:var(--accent-2);
+  }
+
+  /* ---------- SECTION ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .section-label{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--accent-2);
+    margin-bottom:6px;
+    letter-spacing:1px;
+  }
+  .section-title{
+    font-size:1.6rem;
+    font-weight:700;
+    margin-bottom:32px;
+    letter-spacing:-0.5px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:24px 26px;
+    margin-bottom:20px;
+    transition:border-color .3s, transform .3s, box-shadow .3s;
+    overflow:hidden;
+  }
+  .project::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    padding:1px;
+    border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0;
+    transition:opacity .3s;
+    pointer-events:none;
+  }
+  .project:hover{
+    border-color:transparent;
+    transform:translateY(-3px);
+    box-shadow:0 12px 32px -16px rgba(126,231,135,0.25);
+  }
+  .project:hover::before{opacity:1;}
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .project-name{
+    font-family:var(--mono);
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--text);
+  }
+  .project-status{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    padding:3px 10px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .project-status.live{color:var(--accent);border-color:var(--accent);}
+  .project-status.building{color:var(--accent-2);border-color:var(--accent-2);}
+  .project-desc{
+    color:var(--text-dim);
+    font-size:0.95rem;
+    margin-bottom:14px;
+  }
+  .project-link{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--accent);
+    border-bottom:1px solid transparent;
+  }
+  .project-link:hover{border-bottom-color:var(--accent);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-block{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:24px 28px;
+    font-family:var(--mono);
+    font-size:0.92rem;
+    overflow-x:auto;
+  }
+  .skills-block .comment{color:var(--text-dim);}
+  .skills-block .kw{color:var(--accent-2);}
+  .skills-block .str{color:var(--accent);}
+  .skills-block .line{margin-bottom:4px;white-space:pre;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact-card{
+    flex:1;
+    min-width:200px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px 22px;
+    transition:border-color .2s;
+  }
+  .contact-card:hover{border-color:var(--accent);}
+  .contact-card .label{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--text-dim);
+    margin-bottom:6px;
+  }
+  .contact-card .value{
+    font-family:var(--mono);
+    font-size:0.95rem;
+    color:var(--accent);
+  }
+
+  footer{
+    padding:32px 0 48px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+  }
+
+  @media (max-width:600px){
+    .terminal-body .name{font-size:1.9rem;}
+    .nav-links{gap:16px;font-size:0.78rem;}
+    .terminal-body{padding:22px 18px 26px;}
+    section{padding:48px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">inemesit<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+      <a href="Inemesit_Ekwere_CV.pdf" target="_blank">cv</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="terminal-title">whoami.sh</div>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> whoami</div>
+        <div class="name">Inemesit Ekwere</div>
+        <div class="role"><span id="role-text"></span></div>
+        <p class="bio">
+          Full-stack developer focused on building and shipping production-grade web
+          applications with React, Next.js and Python. I write clear specs, break problems
+          into small, verifiable steps, and use AI tools like Claude as part of my workflow
+          to move faster while reviewing every line that reaches production. I built and
+          launched SendBaba, an email marketing and business mail platform for African
+          businesses, and I'm currently building SchoolOS, a cloud-based school management
+          SaaS — projects that have sharpened my ability to turn vague problems into
+          scalable, user-focused software for real markets.
+        </p>
+        <div class="hero-links">
+          <a class="btn primary" href="mailto:wayofmarcel6@gmail.com">Get in touch</a>
+          <a class="btn" href="Inemesit_Ekwere_CV.pdf" target="_blank">Download CV</a>
+          <a class="btn" href="https://github.com/hbmarcel" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/inemesit-ekwere-642961416" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="container">
+    <div class="section-label">// 02</div>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="project-name">SendBaba</div>
+        <div class="project-status live">live</div>
+      </div>
+      <p class="project-desc">
+        An email delivery system and business mail platform built for reliable transactional
+        and marketing email at scale.
+      </p>
+      <a class="project-link" href="https://sendbaba.com" target="_blank" rel="noopener">sendbaba.com →</a>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="project-name">SchoolOS Technologies</div>
+        <div class="project-status building">in progress</div>
+      </div>
+      <p class="project-desc">
+        A cloud-based school management platform covering authentication, student records,
+        and administrative workflows for educational institutions.
+      </p>
+      <a class="project-link" href="https://school-os-xi.vercel.app/auth/login" target="_blank" rel="noopener">school-os-xi.vercel.app →</a>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="project-name">RateMyFinder</div>
+        <div class="project-status live">repo</div>
+      </div>
+      <p class="project-desc">
+        A React + Vite web application covering core React patterns — components, hooks,
+        state management and routing — built with a fast development workflow.
+      </p>
+      <a class="project-link" href="https://github.com/hbmarcel/ratemyfinder" target="_blank" rel="noopener">github.com/hbmarcel/ratemyfinder →</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="container">
+    <div class="section-label">// 03</div>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-block">
+      <div class="line"><span class="comment">// languages</span></div>
+      <div class="line"><span class="kw">const</span> languages = [<span class="str">'JavaScript'</span>, <span class="str">'TypeScript'</span>, <span class="str">'HTML5'</span>, <span class="str">'CSS3'</span>];</div>
+      <div class="line">&nbsp;</div>
+      <div class="line"><span class="comment">// frontend</span></div>
+      <div class="line"><span class="kw">const</span> frontend = [<span class="str">'React'</span>, <span class="str">'Next.js'</span>, <span class="str">'Vite'</span>, <span class="str">'Tailwind CSS'</span>, <span class="str">'Responsive Design'</span>, <span class="str">'Component Architecture'</span>, <span class="str">'State Management'</span>];</div>
+      <div class="line">&nbsp;</div>
+      <div class="line"><span class="comment">// backend & APIs</span></div>
+      <div class="line"><span class="kw">const</span> backend = [<span class="str">'Node.js'</span>, <span class="str">'Python (FastAPI/Flask)'</span>, <span class="str">'REST APIs'</span>];</div>
+      <div class="line">&nbsp;</div>
+      <div class="line"><span class="comment">// AI &amp; automation</span></div>
+      <div class="line"><span class="kw">const</span> ai = [<span class="str">'Claude AI'</span>, <span class="str">'Prompt Engineering'</span>];</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="container">
+    <div class="section-label">// 04</div>
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="https://www.linkedin.com/in/inemesit-ekwere-642961416" target="_blank" rel="noopener">
+        <div class="label">LinkedIn</div>
+        <div class="value">inemesit-ekwere</div>
+      </a>
+      <a class="contact-card" href="https://github.com/hbmarcel" target="_blank" rel="noopener">
+        <div class="label">GitHub</div>
+        <div class="value">@hbmarcel</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Inemesit Ekwere — built with HTML &amp; CSS
+</footer>
+
+<script>
+  // Typing effect for role text
+  const roleText = "Frontend Developer / AI Prompt Engineer";
+  const roleEl = document.getElementById('role-text');
+  let i = 0;
+  function type(){
+    if(i <= roleText.length){
+      roleEl.textContent = roleText.slice(0, i);
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+  type();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
